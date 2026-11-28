@@ -409,7 +409,7 @@
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "13"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_13_B0", "path": "Battery.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2113 byte 0", "description": "Legacy RX 350 cluster voltage candidate. Compare the raw value against the existing RX battery voltage read."}
+    {"id": "RX_CLUSTER_SUPPLY_V", "path": "Battery.Research", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Cluster supply voltage"}
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "21"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
@@ -417,7 +417,7 @@
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "23"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_23_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2123 byte 0", "description": "Legacy RX 350 cluster coolant temperature candidate. Compare its raw value with the ECM and climate coolant readings."}
+    {"id": "RX_CLUSTER_COOLANT_T", "path": "Engine.Research", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "celsius" }, "name": "Cluster-reported engine coolant temperature"}
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "29"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
