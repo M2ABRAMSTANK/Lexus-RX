@@ -17,11 +17,8 @@
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "1019"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021, 2024], "from": 2027 },
   "signals": [
-    {"id": "RX_INJECTION", "path": "Engine", "name": "Injection", "fmt": {"len": 8, "map": {
-          "1": { "description": "Direct", "value": "DIRECT" },
-          "2": { "description": "Both",   "value": "BOTH" }
-        }}
-    }
+    {"id": "RX_DIRECT_INJECTION_TIME",   "path": "Engine", "fmt": {           "len": 16, "max": 65.535,                 "div": 1000,                 "unit": "milliseconds" }, "name": "Direct injection duration", "description": "ECM value may persist when injection is inactive. Does not indicate injection mode."},
+    {"id": "RX_DIRECT_INJECTION_TIMING", "path": "Engine", "fmt": {"bix": 16, "len": 16, "max": 3276.7, "min": -3276.8, "div": 10,   "add": -3276.8, "unit": "degrees"      }, "name": "Direct injection timing",   "description": "Crankshaft degrees. Zero may be an inactive or default reading."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "102A"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021, 2024], "from": 2027 },
   "signals": [
@@ -91,7 +88,8 @@
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "107B"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2024 },
   "signals": [
-    {"id": "RX_EOT", "path": "Engine", "fmt": {"bix": 192, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Intake air temperature", "suggestedMetric": "intakeAirTemperature"}
+    {"id": "RX_ECT_ECM", "path": "Engine", "fmt": {"bix": 184, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Engine coolant temperature, ECM"},
+    {"id": "RX_EOT",     "path": "Engine", "fmt": {"bix": 192, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Intake air temperature",          "suggestedMetric": "intakeAirTemperature"}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "1084"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2024 },
   "signals": [
@@ -151,19 +149,19 @@
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "10CD"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2019, "years": [2021, 2024], "from": 2027 },
   "signals": [
-    {"id": "RX_LFPS", "path": "Fuel", "fmt": { "len": 16, "max": 3276, "min": -3276, "div": 10, "sign": true, "unit": "kilopascal" }, "name": "Low fuel pressure sensor"}
+    {"id": "RX_LFPS", "path": "Fuel", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "add": -3276.8, "unit": "kilopascal" }, "name": "Low fuel pressure sensor"}
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "10F6"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_10F6_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/2210F6 byte 0", "description": "Engine oil temperature is the source hypothesis. ScanGauge PT-003 uses a C3 filter. The raw view exposes the first post-echo byte for debugging. The oil-temperature field offset and scale need a matched RX reply."}
+    {"id": "RX_DEBUG_700_10F6_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/2210F6 byte 0", "description": "Engine oil temperature is the source hypothesis. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "112C"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_112C_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/22112C byte 0", "description": "Lexus ES injection volume target candidate. Compare the full reply with the RX injection reads during load changes."}
+    {"id": "RX_DEBUG_700_112C_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/22112C byte 0", "description": "Lexus ES injection volume target candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "112F"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_112F_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/22112F byte 0", "description": "Lexus ES total injection volume candidate. Determine the data width and offset from RX replies and injection references."}
+    {"id": "RX_DEBUG_700_112F_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/22112F byte 0", "description": "Lexus ES total injection volume candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "15FA"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2023 },
   "signals": [
@@ -183,7 +181,7 @@
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "1AA0"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_1AA0_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221AA0 byte 0", "description": "Current gear is the source hypothesis. ScanGauge PT-004 supplies a current-gear recipe. Compare the complete reply with 221621 and the actual gear during shifts."}
+    {"id": "RX_DEBUG_700_1AA0_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221AA0 byte 0", "description": "Current gear is the source hypothesis. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "1F2F"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2019, "years": [2021], "from": 2023 },
   "signals": [
@@ -193,17 +191,17 @@
   "signals": [
     {"id": "RX_CAT_T_BANK_1_SENSOR_1", "path": "Engine", "fmt": { "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Catalyst temperature, bank 1 sensor 1"}
   ]},
-{ "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "1F3D"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "700", "rax": "708", "cmd": {"22": "1F3D"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_1F3D_B0", "path": "Emissions.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221F3D byte 0", "description": "Lexus ES bank 2 catalyst temperature candidate. Compare the complete reply with bank 1 read 221F3C during warmup."}
+    {"id": "RX_CAT_T_BANK_2_SENSOR_1", "path": "Engine", "fmt": { "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Catalyst temperature, bank 2 sensor 1", "description": "ECM estimate."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "1F3E"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021, 2024], "from": 2027 },
   "signals": [
     {"id": "RX_CAT_T_BANK_1_SENSOR_2", "path": "Engine", "fmt": { "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Catalyst temperature, bank 1 sensor 2"}
   ]},
-{ "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "1F3F"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "700", "rax": "708", "cmd": {"22": "1F3F"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_1F3F_B0", "path": "Emissions.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221F3F byte 0", "description": "Lexus ES bank 2 downstream catalyst temperature candidate. Compare the complete reply with bank 1 read 221F3E during warmup."}
+    {"id": "RX_CAT_T_BANK_2_SENSOR_2", "path": "Engine", "fmt": { "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Catalyst temperature, bank 2 sensor 2", "description": "ECM estimate."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "1F46"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2019, "years": [2021, 2024], "from": 2027 },
   "signals": [
@@ -217,11 +215,12 @@
   "signals": [
     {"id": "RX_HFP_TARGET",        "path": "Fuel", "fmt": {"bix": 8,  "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "High fuel pressure, target"},
     {"id": "RX_HFP_ACTUAL",        "path": "Fuel", "fmt": {"bix": 24, "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "High fuel pressure, actual"},
+    {"id": "RX_LFP_TARGET",        "path": "Fuel", "fmt": {"bix": 48, "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Low fuel pressure, target"},
     {"id": "RX_LOW_FUEL_PRESSURE", "path": "Fuel", "fmt": {"bix": 64, "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Low fuel pressure"}
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "1F77"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_1F77_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221F77 byte 0", "description": "Lexus ES intake air temperature candidate. Compare all data bytes with 22107B and standard PID 0F."}
+    {"id": "RX_DEBUG_700_1F77_B0", "path": "Engine.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/221F77 byte 0", "description": "Lexus ES intake air temperature candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "700", "rax": "708", "cmd": {"22": "2827"}, "freq": 1, "filter": { "from": 2023 }, "dbgfilter": { "to": 2024, "from": 2027 },
   "signals": [
@@ -241,7 +240,7 @@
   ]},
 { "hdr": "700", "rax": "708", "dbg": true, "cmd": {"22": "7AEC"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_700_7AEC_B0", "path": "Fuel.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/227AEC byte 0", "description": "Grouped fuel pressure is the source hypothesis. ScanGauge PT-005 defines multiple pressure fields using a C3 filter. Confirm the complete reply and both offsets against 221F6D before applying conversions."}
+    {"id": "RX_DEBUG_700_7AEC_B0", "path": "Fuel.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 700/227AEC byte 0", "description": "Grouped fuel pressure is the source hypothesis. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "701", "rax": "709", "cmd": {"22": "0103"}, "freq": 10, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2024 },
   "signals": [
@@ -254,11 +253,11 @@
   ]},
 { "hdr": "701", "rax": "709", "dbg": true, "cmd": {"22": "1618"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_701_1618_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221618 byte 0", "description": "Lexus NX transmission output speed candidate. Compare the complete reply with vehicle speed and gear."}
+    {"id": "RX_DEBUG_701_1618_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221618 byte 0", "description": "Lexus NX transmission output speed candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "701", "rax": "709", "dbg": true, "cmd": {"22": "161A"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_701_161A_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/22161A byte 0", "description": "Lexus NX transmission turbine speed candidate. Compare the complete reply with RPM across lockup states."}
+    {"id": "RX_DEBUG_701_161A_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/22161A byte 0", "description": "Lexus NX transmission turbine speed candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "701", "rax": "709", "cmd": {"22": "1620"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2023 },
   "signals": [
@@ -266,7 +265,7 @@
   ]},
 { "hdr": "701", "rax": "709", "dbg": true, "cmd": {"22": "1622"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_701_1622_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221622 byte 0", "description": "Lexus NX transmission shift ratio candidate. Compare the full reply across shifts and alongside input and output speed readings."}
+    {"id": "RX_DEBUG_701_1622_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221622 byte 0", "description": "Lexus NX transmission shift ratio candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "701", "rax": "709", "cmd": {"22": "1627"}, "freq": 1, "filter": { "from": 2016 }, "dbgfilter": { "to": 2016, "years": [2018, 2019, 2021], "from": 2024 },
   "signals": [
@@ -274,15 +273,29 @@
   ]},
 { "hdr": "701", "rax": "709", "dbg": true, "cmd": {"22": "1AAA"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_701_1AAA_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221AAA byte 0", "description": "Transmission pan temperature is the source hypothesis. ScanGauge PT-001 lists this request on 701 and also documents a 700 variant. Check the 709 reply and compare with 221627 on this vehicle."}
+    {"id": "RX_DEBUG_701_1AAA_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221AAA byte 0", "description": "Transmission pan temperature is the source hypothesis. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "701", "rax": "709", "dbg": true, "cmd": {"22": "1AC0"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_701_1AC0_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221AC0 byte 0", "description": "Torque converter temperature is the source hypothesis. ScanGauge PT-002 lists this request on 701 and also documents a 700 variant. Compare the 709 reply with pan temperature and converter lockup state to distinguish the quantities."}
+    {"id": "RX_DEBUG_701_1AC0_B0", "path": "Transmission.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 701/221AC0 byte 0", "description": "Torque converter temperature is the source hypothesis. No positive reply on the tested 2020 RX 350. Raw byte only."}
+  ]},
+{ "hdr": "750", "eax": "2A", "tst": "2A", "tmo": "96", "fcm1": true, "dbg": true, "cmd": {"21": "30"}, "freq": 30, "filter": { "years": [2020] },
+  "signals": [
+    {"id": "RX_TIRE_P_1", "path": "Tires.Research", "fmt": {           "len": 8, "max": 3.896, "div": 58, "add": -0.5, "nullmin": 0, "nullmax": 3.896, "unit": "bars" }, "name": "Estimated tire pressure, slot 1", "description": "Provisional pressure scale from three complete replies. Wheel position is unknown."},
+    {"id": "RX_TIRE_P_2", "path": "Tires.Research", "fmt": {"bix": 8,  "len": 8, "max": 3.896, "div": 58, "add": -0.5, "nullmin": 0, "nullmax": 3.896, "unit": "bars" }, "name": "Estimated tire pressure, slot 2", "description": "Provisional pressure scale from three complete replies. Wheel position is unknown."},
+    {"id": "RX_TIRE_P_3", "path": "Tires.Research", "fmt": {"bix": 16, "len": 8, "max": 3.896, "div": 58, "add": -0.5, "nullmin": 0, "nullmax": 3.896, "unit": "bars" }, "name": "Estimated tire pressure, slot 3", "description": "Provisional pressure scale from three complete replies. Wheel position is unknown."},
+    {"id": "RX_TIRE_P_4", "path": "Tires.Research", "fmt": {"bix": 24, "len": 8, "max": 3.896, "div": 58, "add": -0.5, "nullmin": 0, "nullmax": 3.896, "unit": "bars" }, "name": "Estimated tire pressure, slot 4", "description": "Provisional pressure scale from three complete replies. Wheel position is unknown."}
+  ]},
+{ "hdr": "750", "rax": "758", "eax": "2A", "tst": "2A", "tmo": "96", "fcm1": true, "cmd": {"21": "16"}, "freq": 30, "filter": { "years": [2020] },
+  "signals": [
+    {"id": "RX_TIRE_T_1", "path": "Tires", "fmt": {           "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Tire temperature, slot 1", "description": "Sensor slot only. Wheel position is unknown."},
+    {"id": "RX_TIRE_T_2", "path": "Tires", "fmt": {"bix": 8,  "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Tire temperature, slot 2", "description": "Sensor slot only. Wheel position is unknown."},
+    {"id": "RX_TIRE_T_3", "path": "Tires", "fmt": {"bix": 16, "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Tire temperature, slot 3", "description": "Sensor slot only. Wheel position is unknown."},
+    {"id": "RX_TIRE_T_4", "path": "Tires", "fmt": {"bix": 24, "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Tire temperature, slot 4", "description": "Sensor slot only. Wheel position is unknown."}
   ]},
 { "hdr": "780", "rax": "788", "dbg": true, "cmd": {"21": "04"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_780_04_B3", "path": "Seatbelts.Research", "fmt": {"bix": 24, "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 780/2104 byte 3", "description": "Legacy RX 350 buckle status candidate. Byte 3 varies in RX replies. The donor left-side field exceeds the observed four-byte payload."}
+    {"id": "RX_DEBUG_780_04_B3", "path": "Seatbelts.Research", "fmt": {"bix": 24, "len": 8, "max": 255, "unit": "scalar" }, "name": "Buckle switch code", "description": "Observed codes 1 and 2. Side and switch polarity are unverified."}
   ]},
 { "hdr": "7B0", "rax": "7B8", "cmd": {"21": "03"}, "freq": 0.25, "dbgfilter": { "to": 2005, "years": [2007, 2008, 2009, 2011, 2012, 2014, 2016, 2018, 2019, 2020, 2021], "from": 2023 },
   "signals": [
@@ -391,45 +404,49 @@
     {"id": "RX_ACCUMULATOR_OPEN",       "path": "Engine",      "fmt": {"bix": 16, "len": 1, "max": 1, "unit": "noyes" }, "name": "Accumulator open"},
     {"id": "RX_HV_COMM_OPEN",           "path": "Engine",      "fmt": {"bix": 17, "len": 1, "max": 1, "unit": "noyes" }, "name": "Hydraulic valve, communication open"}
   ]},
-{ "hdr": "7B0", "rax": "7B8", "dbg": true, "cmd": {"22": "1006"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7B0", "rax": "7B8", "cmd": {"22": "1006"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7B0_1006_B0", "path": "Brakes.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7B0/221006 byte 0", "description": "Legacy RX 350 master cylinder sensor temperature candidate. RX replies have two data bytes. Review their layout and variation before decoding."}
+    {"id": "RX_MASTER_CYL_SENSOR_T", "path": "Brakes", "fmt": { "len": 8, "max": 175, "min": -80, "add": -80, "unit": "celsius" }, "name": "Master cylinder pressure sensor temperature", "description": "Likely sensor location based on the brake ECU data list and related vehicles."}
   ]},
-{ "hdr": "7B0", "rax": "7B8", "fcm1": true, "dbg": true, "cmd": {"22": "1045"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7B0", "rax": "7B8", "fcm1": true, "cmd": {"22": "1045"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7B0_1045_B0", "path": "Brakes.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7B0/221045 byte 0", "description": "Lexus NX parking brake status candidate. Compare the complete reply with the RX parking brake read at 7D0."}
+    {"id": "RX_EPB", "path": "Brakes", "name": "Parking brake actuator status", "fmt": {"len": 8, "map": {
+          "0": { "description": "Applied",  "value": "APPLIED" },
+          "2": { "description": "Released", "value": "RELEASED" }
+        }}
+    }
   ]},
 { "hdr": "7B0", "rax": "7B8", "fcm1": true, "dbg": true, "cmd": {"22": "104C"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7B0_104C_B0", "path": "Brakes.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7B0/22104C byte 0", "description": "Lexus NX brake pedal stroke candidate. Compare the complete reply across observed pedal states."}
+    {"id": "RX_DEBUG_7B0_104C_B0", "path": "Brakes.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7B0/22104C byte 0", "description": "Lexus NX brake pedal stroke candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "12"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_12_B1", "path": "Details.Research", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2112 byte 1", "description": "Legacy RX 350 cluster status candidate. Byte 1 contains two donor bitfield hypotheses. Compare the complete reply with known state transitions."}
+    {"id": "RX_DEBUG_7C0_12_B1", "path": "Details.Research", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2112 byte 1", "description": "Cluster status byte. The eight-byte reply differs from earlier models. Individual warning bits are unverified."}
   ]},
-{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "13"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7C0", "rax": "7C8", "cmd": {"21": "13"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_CLUSTER_SUPPLY_V", "path": "Battery.Research", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Cluster supply voltage"}
+    {"id": "RX_CLUSTER_SUPPLY_V", "path": "Battery", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Cluster supply voltage"}
   ]},
-{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "21"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7C0", "rax": "7C8", "cmd": {"21": "21"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_21_B0", "path": "Movement.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2121 byte 0", "description": "Legacy RX 350 cluster speed candidate. Compare its raw value with the standard vehicle speed read."}
+    {"id": "RX_CLUSTER_SPEED", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Cluster vehicle speed"}
   ]},
-{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "23"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7C0", "rax": "7C8", "cmd": {"21": "23"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_CLUSTER_COOLANT_T", "path": "Engine.Research", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "celsius" }, "name": "Cluster-reported engine coolant temperature"}
+    {"id": "RX_CLUSTER_COOLANT_T", "path": "Engine", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "celsius" }, "name": "Cluster-reported engine coolant temperature"}
   ]},
-{ "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "29"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7C0", "rax": "7C8", "cmd": {"21": "29"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_29_B0", "path": "Fuel.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/2129 byte 0", "description": "Legacy RX 350 cluster fuel quantity candidate. Check competing scale and unit conventions against fuel level over time."}
+    {"id": "RX_CLUSTER_FUEL_INPUT", "path": "Fuel", "fmt": { "len": 8, "max": 127.5, "div": 2, "unit": "liters" }, "name": "Cluster fuel input estimate", "description": "Instantaneous sender estimate. Brief zero readings can occur with fuel remaining."}
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "A1"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_A1_B0", "path": "Keys.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/21A1 byte 0", "description": "Legacy RX 350 key reminder candidate. Look for reproducible byte changes around a known reminder event."}
+    {"id": "RX_DEBUG_7C0_A1_B0", "path": "Keys.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Key reminder setting code", "description": "Possible configuration byte. Constant in recorded responses. Individual flags and active state are unverified."}
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"21": "A7"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C0_A7_B0", "path": "Seatbelts.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C0/21A7 byte 0", "description": "Legacy RX 350 seat belt reminder candidate. Compare whole-byte and bitfield interpretations across known buckle states."}
+    {"id": "RX_DEBUG_7C0_A7_B0", "path": "Seatbelts.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Seat belt reminder setting code", "description": "Possible configuration byte. Constant in recorded responses. Individual flags and active state are unverified."}
   ]},
 { "hdr": "7C4", "cmd": {"21": "43"}, "freq": 1, "filter": { "from": 2009 }, "dbgfilter": { "to": 2009, "years": [2011, 2012, 2014, 2016, 2018, 2019, 2021], "from": 2023 },
   "signals": [
@@ -473,9 +490,10 @@
   "signals": [
     {"id": "RX_ADJUSTED_AMBIENT_T", "path": "Climate", "fmt": { "len": 8, "max": 50.8, "min": -30.8, "mul": 81.6, "div": 255, "add": -30.8, "unit": "celsius" }, "name": "Adjusted ambient temperature"}
   ]},
-{ "hdr": "7C4", "rax": "7CC", "dbg": true, "cmd": {"21": "41"}, "freq": 30, "filter": { "years": [2020] },
+{ "hdr": "7C4", "rax": "7CC", "cmd": {"21": "41"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C4_41_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/2141 byte 0", "description": "Lexus UX air mix servo target and actual candidate. Compare the complete reply with observed climate servo transitions."}
+    {"id": "RX_AIR_MIX_SERVO_TARG_D", "path": "Climate", "fmt": {          "len": 8, "max": 255, "unit": "scalar" }, "name": "Air mix servo target code, driver",  "description": "Raw air mix servo code. The service tool may display a different offset."},
+    {"id": "RX_AIR_MIX_SERVO_ACT_D",  "path": "Climate", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Air mix servo, actual code, driver", "description": "Raw air mix servo code. The service tool may display a different offset."}
   ]},
 { "hdr": "7C4", "rax": "7CC", "cmd": {"21": "4B"}, "freq": 1, "filter": { "from": 2009 }, "dbgfilter": { "to": 2009, "years": [2011, 2012, 2014, 2016, 2018, 2019, 2021], "from": 2023 },
   "signals": [
@@ -487,19 +505,19 @@
   ]},
 { "hdr": "7C4", "rax": "7CC", "fcm1": true, "dbg": true, "cmd": {"22": "1001"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C4_1001_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221001 byte 0", "description": "Lexus NX cabin temperature candidate. Compare the complete reply with the RX cabin temperature read 2121."}
+    {"id": "RX_DEBUG_7C4_1001_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221001 byte 0", "description": "Lexus NX cabin temperature candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "7C4", "rax": "7CC", "fcm1": true, "dbg": true, "cmd": {"22": "1002"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C4_1002_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221002 byte 0", "description": "Lexus NX ambient temperature candidate. Compare the complete reply with the RX climate ambient temperature read 2122."}
+    {"id": "RX_DEBUG_7C4_1002_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221002 byte 0", "description": "Lexus NX ambient temperature candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "7C4", "rax": "7CC", "fcm1": true, "dbg": true, "cmd": {"22": "1036"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C4_1036_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221036 byte 0", "description": "Lexus NX climate setpoint code candidate. Compare the complete reply with known changes in the displayed climate setpoint."}
+    {"id": "RX_DEBUG_7C4_1036_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/221036 byte 0", "description": "Lexus NX climate setpoint code candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "7C4", "rax": "7CC", "fcm1": true, "dbg": true, "cmd": {"22": "2801"}, "freq": 30, "filter": { "years": [2020] },
   "signals": [
-    {"id": "RX_DEBUG_7C4_2801_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/222801 byte 0", "description": "Lexus NX blower level candidate. Compare the complete reply with the RX blower level read 213C."}
+    {"id": "RX_DEBUG_7C4_2801_B0", "path": "Climate.Research", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw 7C4/222801 byte 0", "description": "Lexus NX blower level candidate. No positive reply on the tested 2020 RX 350. Raw byte only."}
   ]},
 { "hdr": "7D0", "rax": "7D8", "cmd": {"21": "62"}, "freq": 1, "filter": { "from": 2011 }, "dbgfilter": { "to": 2012, "years": [2014, 2016, 2018, 2019, 2021], "from": 2023 },
   "signals": [
